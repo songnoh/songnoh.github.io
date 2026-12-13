@@ -66,10 +66,12 @@ header.hero{
 .cta{display:inline-block;background:#fff;color:var(--navy);font-weight:700;padding:10px 22px;border-radius:8px;margin-top:12px}
 .cta:hover{background:var(--accent-soft);text-decoration:none}
 /* research area cards inside the hero */
-.hero-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin-top:34px;text-align:left}
+.hero-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin-top:34px;text-align:left;
+  /* wider than --maxw so each card title fits on one line */
+  width:min(1080px,100vw - 40px);margin-left:calc(50% - min(540px,50vw - 20px))}
 .hcard{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:16px 16px 14px;backdrop-filter:blur(3px);display:flex;flex-direction:column}
-.hcard .emoji{font-size:24px;line-height:1;margin-bottom:8px}
-.hcard h3{margin:0 0 6px;font-size:15.5px;color:#fff}
+.hcard .emoji{font-size:21px;line-height:1;margin-right:8px;vertical-align:-3px}
+.hcard h3{margin:0 0 6px;font-size:14.5px;color:#fff;white-space:nowrap}
 .hcard p{margin:0;font-size:13.5px;color:#c4d2ea;line-height:1.5}
 /* topic figure: white rounded panel so paper figures sit well on the dark card */
 .hcard img{width:100%;height:150px;object-fit:contain;background:#fff;border-radius:8px;padding:8px;box-sizing:border-box;margin-top:auto;padding-top:8px}
@@ -173,20 +175,17 @@ footer a{color:#9ec1ff}
     <p class="tag">We design the <b>intelligent wireless systems of 6G</b>.</p>
     <div class="hero-cards" id="research">
       <div class="hcard">
-        <div class="emoji">📡</div>
-        <h3>Multimodal Sensing &amp; Communication</h3>
+        <h3><span class="emoji">📡</span>Multimodal Sensing &amp; Communication</h3>
         <p>Networks that perceive the world while connecting it — radio, radar, and sensing fused into one system that sees, understands, and communicates.</p>
         <!-- <img src="files/topic_multimodal_n2.png" alt="Multimodal sensing and communication: AI fusing radar, LiDAR, camera, IMU, and RF/THz transceivers"> -->
       </div>
       <div class="hcard">
-        <div class="emoji">🛰️</div>
-        <h3>Connectivity Beyond Boundaries</h3>
+        <h3><span class="emoji">🛰️</span>Connectivity Beyond Boundaries</h3>
         <p>Seamless links everywhere on the planet — cities, oceans, skies, and space — woven together by satellites, aerial platforms, and ground networks acting as one.</p>
       <!-- <img src="files/topic_satellite.png" alt="LEO satellite acquisition: receiver beamforming geometry across orbit planes">-->
       </div>
       <div class="hcard">
-        <div class="emoji">🧠</div>
-        <h3>AI-Native Wireless Intelligence</h3>
+        <h3><span class="emoji">🧠</span>AI-Native Wireless Intelligence</h3>
         <p>Communication systems that learn — networks that sense their environment, adapt on their own, and keep getting smarter with every signal they carry.</p>
         <!-- <img src="files/topic_learning.png" alt="Deep learning architecture for wireless signal processing"> -->
       </div>
