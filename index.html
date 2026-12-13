@@ -1,399 +1,405 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Intelligent Signal & Information Systems Research Lab, led by Prof. Song Noh at Incheon National University. Research on intelligent wireless systems: integrated sensing and communication (ISAC), reconfigurable intelligent surfaces (RIS), LEO satellite networks, and AI-based signal processing. Recruiting MS/PhD students and post-docs.">
+<meta name="author" content="Song Noh">
+<title>Intelligent Signal & Information Systems Research Lab — Prof. Song Noh, Incheon National University</title>
+<style>
+:root{
+  --navy:#16305c;
+  --navy-dark:#0e2140;
+  --accent:#2f6fde;
+  --accent-soft:#e8f0fe;
+  --ink:#24292f;
+  --ink-soft:#57606a;
+  --line:#d8dee4;
+  --bg-alt:#f6f8fa;
+  --maxw:1060px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink);line-height:1.6;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
 
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="">
-    <meta name="author" content="">
+/* ---------- top navigation ---------- */
+/* transparent over the hero photo; .nav-solid is added by JS once the page scrolls */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;background:transparent;color:#fff;transition:background .25s}
+nav.nav-solid{background:var(--navy-dark);box-shadow:0 1px 8px rgba(0,0,0,.25)}
+html{scroll-padding-top:60px} /* anchors land below the fixed bar */
+nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:56px}
+.brand{font-weight:700;letter-spacing:.3px;color:#fff;font-size:17px}
+.brand:hover{text-decoration:none}
+.navlinks{display:flex;gap:4px;flex-wrap:wrap}
+.navlinks a{color:#d7e1f2;padding:8px 11px;border-radius:6px;font-size:14.5px}
+.navlinks a:hover{background:rgba(255,255,255,.12);color:#fff;text-decoration:none}
+#navtoggle{display:none;background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:6px;padding:6px 10px;font-size:16px}
+@media (max-width:820px){
+  #navtoggle{display:block}
+  .navlinks{display:none;width:100%;flex-direction:column;padding-bottom:10px}
+  .navlinks.open{display:flex}
+  nav .wrap{flex-wrap:wrap}
+}
 
-    <title>Song Noh</title>
+/* ---------- hero: lab intro + research areas in one screen ---------- */
+header.hero{
+  /* 100vh fills the whole first screen; lowered so the Notice section peeks in below the hero.
+     The nav is fixed and transparent, so the hero starts at the very top of the page. */
+  min-height:62vh;
+  display:flex;flex-direction:column;justify-content:center;
+  color:#fff;padding:104px 0 40px;text-align:center;
+  /* TODO: to use a real photo instead of the generated pattern, add files/hero.jpg
+     and change the first layer below to: linear-gradient(rgba(10,22,48,.78),rgba(10,22,48,.88)), url('files/hero.jpg'); */
+  background:
+    linear-gradient(rgba(8,16,36,.78), rgba(10,22,48,.40) 55%, rgba(10,22,48,.60)), url('files/hero.jpg') center/cover no-repeat,
+    linear-gradient(150deg,var(--navy) 0%,var(--navy-dark) 55%,#091630 100%);
+  /* hero.jpg: NASA ISS photo iss030e010008 (public domain), navy-graded.
+     SVG pattern alternatives kept in files/: hero_bg0 (original), bg1 globe+orbits, bg2 wavefronts, bg3 mesh, bg4 neural head.
+     To use one instead: replace the first two layers with url('files/hero_bgN.svg') center/cover no-repeat, */
+}
+.hero h1{margin:0 auto 6px;font-size:clamp(26px,4.2vw,44px);line-height:1.15;max-width:900px}
+.hero .sub{color:#b9c8e4;font-size:clamp(14px,1.6vw,17px);margin:0 0 14px}
+.hero p.tag{font-size:clamp(16px,1.9vw,19px);color:#e8eefb;max-width:700px;margin:0 auto 6px}
+.cta{display:inline-block;background:#fff;color:var(--navy);font-weight:700;padding:10px 22px;border-radius:8px;margin-top:12px}
+.cta:hover{background:var(--accent-soft);text-decoration:none}
+/* research area cards inside the hero */
+.hero-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin-top:34px;text-align:left}
+.hcard{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:16px 16px 14px;backdrop-filter:blur(3px);display:flex;flex-direction:column}
+.hcard .emoji{font-size:24px;line-height:1;margin-bottom:8px}
+.hcard h3{margin:0 0 6px;font-size:15.5px;color:#fff}
+.hcard p{margin:0;font-size:13.5px;color:#c4d2ea;line-height:1.5}
+/* topic figure: white rounded panel so paper figures sit well on the dark card */
+.hcard img{width:100%;height:150px;object-fit:contain;background:#fff;border-radius:8px;padding:8px;box-sizing:border-box;margin-top:auto;padding-top:8px}
+.hcard p{margin-bottom:12px}
+@media (max-height:760px){ .hcard p,.hcard img{display:none} .hero-cards{margin-top:24px} }
+.recruit-band{background:var(--accent);color:#fff;text-align:center;padding:10px 16px;font-size:15.5px}
+.recruit-band a{color:#fff;font-weight:700;text-decoration:underline}
 
-    <!-- Bootstrap Core CSS -->
-    <link href="css/bootstrap.min.css" rel="stylesheet">
+/* ---------- sections ---------- */
+section{padding:56px 0}
+section.alt{background:var(--bg-alt)}
+h2{font-size:28px;margin:0 0 8px;color:var(--navy)}
+.kicker{font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin:0 0 4px}
+.lede{color:var(--ink-soft);max-width:760px;margin-top:0}
 
-    <!-- enable dropdown NavBar -->
-    <script src="http://code.jquery.com/jquery-1.11.0.min.js"></script>
+/* research cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:26px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 20px 16px;box-shadow:0 1px 3px rgba(20,40,80,.06)}
+.card h3{margin:0 0 8px;font-size:17.5px;color:var(--navy)}
+.card p{margin:0;font-size:14.8px;color:var(--ink-soft)}
+.card .emoji{font-size:26px;line-height:1;margin-bottom:10px}
 
-    <!-- Custom CSS -->
-    <style>
-    body {
-        padding-top: 70px;
-        /* Required padding for .navbar-fixed-top. Remove if using .navbar-static-top. Change if height of navigation changes. */
-    }
-    </style>
+/* notice */
+.lede.wide{max-width:980px}
+.offer-list{font-size:15px;line-height:1.7;color:var(--ink-soft);list-style:none;padding:0;margin:18px 0 0;max-width:980px}
+.offer-list li{margin-bottom:14px}
+#joinus .offer-list li{margin-bottom:6px} /* Notice items (Financial Support, ...) a bit tighter */
+.offer-list b{color:var(--ink-soft);font-weight:600}
 
-    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
-    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-    <!--[if lt IE 9]>
-        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
-        <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
-    <![endif]-->
+/* people (PI block styled after KMU MI LAB) */
+h2.centered{text-align:center;margin-bottom:28px}
+.pi-flex{display:flex;gap:26px;flex-wrap:wrap;justify-content:space-between;margin-top:10px}
+.pi-flex img{width:235px;height:auto;border-radius:14px;align-self:flex-start}
+.pi-info{flex:1 1 300px;font-size:15px;color:var(--ink-soft)}
+.pi-info h3{margin:6px 0 4px;font-size:23px;color:var(--navy);font-weight:800}
+.pi-info p{margin:0 0 14px;line-height:1.7}
+.pi-info b{color:var(--ink-soft);font-weight:600}
+.pi-side{flex:1 1 320px;font-size:15px;display:flex;flex-direction:column;gap:22px}
+.pi-side .block{margin-bottom:0}
+@media (max-width:900px){
+  /* narrow window: the Education/Work column drops below the introduction */
+  .pi-side{flex-basis:100%}
+}
+.pi-side .icon{font-size:26px;line-height:1;margin-bottom:6px;display:block}
+.pi-side p{margin:0;line-height:1.7;color:var(--ink-soft)}
+.people-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:20px}
+.person{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.person img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;display:block;margin-bottom:10px}
+.person>b{color:var(--navy)}
+.person div{font-size:14px;color:var(--ink-soft)}
+h4.subhead{font-size:15px;letter-spacing:1px;text-transform:uppercase;color:var(--ink-soft);margin:34px 0 0}
 
+/* publications */
+.pub-note{font-size:14px;color:var(--ink-soft)}
+ol.pubs{padding-left:22px}
+ol.pubs li{margin-bottom:10px;font-size:15px}
+.jcr{color:#a52a2a;font-size:13.5px}
+.award-tag{color:#c0392b;font-weight:600;font-size:13.5px}
+h3.pubhead{color:var(--navy);margin:30px 0 6px;font-size:19px}
+h4.pubsub{margin:18px 0 6px;font-size:15.5px;color:var(--ink-soft)}
+details.pubblock{margin-top:8px}
+details.pubblock summary{cursor:pointer;font-weight:600;color:var(--navy);font-size:16px;padding:6px 0}
+
+/* contact / footer */
+footer{background:var(--navy-dark);color:#c9d6ec;padding:46px 0 40px;font-size:15px}
+footer h2{color:#fff}
+footer a{color:#9ec1ff}
+.contact-cols{display:flex;gap:40px;flex-wrap:wrap;margin-top:14px}
+.contact-cols .col{flex:1 1 260px}
+.foot-note{margin-top:30px;font-size:13px;color:#7f93b8}
+
+/* todo highlight (remove this rule before publishing if you like) */
+.todo{background:#fff3cd;color:#7a5c00;padding:0 4px;border-radius:3px}
+</style>
 </head>
-
 
 <body>
 
-    <!-- Navigation -->
-    <nav class="navbar navbar-inverse navbar-fixed-top" role="navigation">
-        <div class="container">
-            <!-- Brand and toggle get grouped for better mobile display -->
-            <div class="navbar-header">
-                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
-                    <span class="sr-only">Toggle navigation</span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                </button>
-                <a class="navbar-brand" href="#">Home</a>
-            </div>
-            <!-- Collect the nav links, forms, and other content for toggling -->
-            <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
-                <ul class="nav navbar-nav">
-                    <li>
-                        <a href="#bio">Bio</a>
-                    </li>
-                    <li>
-                        <a href="#publications">Publications</a>
-                    </li>
-                    <li>
-                        <a href="files/resume.pdf">Resume</a>
-                    </li>
-                </ul>
-            </div>
-            <!-- /.navbar-collapse -->
-        </div>
-        <!-- /.container -->
-    </nav>
-
-    <!-- Page Content -->
-    <div class="container">
-
-        <!-- personal information -->
-        <div class="row">
-            <div class="col-xs-8 col-sm-9 col-md-10 col-lg-10 text-left">
-                <h1>Song Noh</h1>
-                <h3 id="bio">Bio</h3>
-                <p class="text-left">
-                Song Noh received the B.S. in electrical engineering from Soongsil University, Seoul, Korea, in 2008, followed by the M.S. degree from the Korea Advanced Institute of Science and Technology (KAIST), Daejeon, Korea, in 2010. 
-	        	He received the Ph.D. degree in electrical and computer engineering at Purdue University, West Lafayette, IN. From 2015 to 2018, he held the position of System Engineer in the Next Generation and Standards (NGS) division at Intel, Hillsboro, OR, USA. 
-				Since 2018, he has been with the Department of Information Telecommunication Engineering at Incheon National University, Incheon, Korea. 
-				His research interests include the design of intelligent communication systems and adaptive signal processing for wireless communications.</p> 
-                    
-				He, along with co-authors, received the Communication Theory Symposium Best Paper Award at the 2014 Global Communication Conference (Globecom) and the Silver prize in the 21st HumanTech Paper Contest sponsored by Samsung in 2015. 
-				Additionally, he was recognized as an exemplary reviewer of the IEEE Transactions on Communications in 2015 and received Intel NGS and Intel WCR divisional awards in 2017.
-                </p>
-            </div>
-            <div class="col-xs-4 col-sm-3 col-md-2 col-lg-2 text-left">
-                <img src="files/photo.jpg" class="img-rounded" width=70%>
-            </div>
-        </div>
-        
-        <!-- COMMENT
-        <div class="row">
-            <div class="col-lg-12 text-left">
-                <h3 id="research">Research</h3>
-                <ul>
-                    <li>Multi-resolution codebook and adaptive beamforming sequence design in millimeter wave</li>
-                    <li>Pilot beam pattern design and hybrid beamforming in massive MIMO systems</li>
-                    <li>Precoder design for blind separation and estimation in MIMO-OFDM systems</li>
-                </ul>
-            </div>
-        </div>
-        -->
-	
-	<!-- Notice -->
-	<div class="row">
-            <div class="col-lg-12 text-left">
-                <h3 id="research">Notice</h3>
-                <ul>
-                    <li>I am looking for highly self-motivated students and researchers including Master, PhD, and Post-doc.</li>
-                    <li>For more information, please send me an email with a resume listing your GPA, publications, work experience, etc.</li>
-                </ul>
-            </div>
-        </div>
-	
-        <!-- publications -->
-        <div class="row">
-            <div class="col-lg-12 text-left">
-                <h3 id="publications">Publications</h3>
-
-                <h4>Journal papers</h4>
-		
-	    	<h5>Submitted/In preparation</h5>
-				<ol reversed>
-			<li>S. Noh, et al., "Sensing-aware resource allocation design for OFDM-ISAC systems," </a> 
-				in preparation for submission, 2026.</li>
-			<li>J. Jung, et al., "Joint active and passive beamforming design for BD-RIS-aided ISAC systems," </a> 
-				in preparation for submission, 2026.</li>
-			<li>J. Kwon, J. Jung, and <b>S. Noh</b>, "Joint transmit and receive hybrid beamforming design for CRB minimization in multi-user multi-target ISAC," </a> 
-				submitted to <em>IEEE Transactions on Wireless Communications</em>, Nov. 2026.</li>	
-		    <li>J. Jung, J. Kwon, Q. Li, and <b>S. Noh</b>, "Rainbow beamforming under array-orbit misalignment: One-shot multi-satellite acquisition in LEO non-terrestrial networks," </a> 
-				submitted to <em>IEEE Transactions on Wireless Communications</em> (Major Revision), Aug. 2026.</li>					
-                </ol>
-		
-	    	<h5>Published/Accepted</h5>
-                <ol reversed>
-			<li>J. Jeon, J. Kwon, J. Jung, J. Lee, and <b>S. Noh</b>,
-                <a href="https://ieeexplore.ieee.org/document/11657521">"Joint phase noise estimation and data decoding with expectation-maximization-based fixed-point network," </a> 
-				<em>IEEE Transactions on Vehicular Technology</em>, vol. 75, no. 11, pp. 29027 - 29032, Nov. 2026. <font color="A52A2A">[2024JCR: 11.0%, IF=7.1]</font></li>
-			<li>S. Jung, P. Kim, <b>S. Noh</b>, and J. Lee, 
-                <a href="https://www.sciencedirect.com/science/article/pii/S2405959526000329?via%3Dihub">"Connectivity and stability analysis for UAVs in urban networks," </a> 
-				<em>ICT Express</em>, vol. 12, no. 3, Jun. 2026.</li>					
-		    <li>J. Jeon, J. Kwon, J. Jung, J. Song, and <b>S. Noh</b>,
-                <a href="https://ieeexplore.ieee.org/document/11096538">"Deep alternating direction networks for UAV-RIS-assisted channel estimation," </a> 
-				<em>IEEE Wireless Communications Letters</em>, vol. 14, no. 11, pp. 3410 - 3414, Nov. 2025.</li>
-		    <li>K. Seo, J. Jeon, G. Lee, J. Lee, and <b>S. Noh</b>, 
-                <a href="https://ieeexplore.ieee.org/document/10924148">"Deep sequential feature learning for phase noise compensation in sub-THz systems," </a> 
-				<em>IEEE Transactions on Communications</em>, vol. 73, no. 9, pp. 7568 - 7583, Sep. 2025. <font color="A52A2A">[2023JCR: 8.9%, IF=7.2]</font></li>
-		    <li>J. Lee, <b>S. Noh</b>, S. Jeong, and N. Lee,
-                <a href="https://ieeexplore.ieee.org/document/10815942">"Coverage analysis of LEO satellite downlink networks: Orbit geometry dependent approach," </a> 
-				<em>IEEE Access</em>, vol. 12, pp. 196939 - 196953, Dec. 2024.</li>
-		    <li>J. Bae, K. Waqas, A. Lee, H. Lee, <b>S. Noh</b>, and H. Yu,
-                <a href="https://www.sciencedirect.com/science/article/pii/S2352864824000245?via%3Dihub">"Overview of RIS-enabled secure transmission in 6G wireless networks," </a> 
-				<em>Digital Communications and Networks</em>, vol. 10, no. 6, pp. 1553 - 1565, Dec. 2024. <font color="A52A2A">[2022JCR: 11.9%, IF=7.5]</font></li>
-		    <li>D. Kim, S. Lee, J. Seo, <b>S. Noh</b>, and J. Lee,
-                <a href="https://www.mdpi.com/1424-8220/24/11/3335">"Compatibility review for object detection enhancement through super-resolution," </a> 
-				<em>Sensors</em>, vol. 24, no. 11, May 2024.</li>
-		    <li>K. Seo, J. Jeon, G. Choi, H. Chun, and <b>S. Noh</b>, 
-                <a href="https://ieeexplore.ieee.org/document/10302413">"Aerial RIS-assisted direction finding under Doppler effect based on atomic norm minimization," </a> 
-				<em>IEEE Transactions on Vehicular Technology</em>, vol. 73, no. 3, pp. 4482 - 4486, Mar. 2024. <font color="A52A2A">[2022JCR: 14.0%, IF=6.8]</font></li>
-		    <li>J. Song, J. Lee, and <b>S. Noh</b>,
-                <a href="https://ieeexplore.ieee.org/document/10268053">"Position-based adaptive beamforming and roadside unit sectorization for V2I communications," </a> 
-				<em>IEEE Transactions on Vehicular Technology</em>, vol. 73, no. 2, pp. 2960 - 2965, Feb. 2024. <font color="A52A2A">[2022JCR: 14.0%, IF=6.8]</font></li>
-		    <li><b>S. Noh</b>, K. Seo, Y. Sung, D. J. Love, J. Lee, and H. Yu,
-                <a href="https://ieeexplore.ieee.org/document/10097678">"Joint direct and indirect channel estimation for RIS-assisted millimeter-wave systems based on array signal processing," </a> 
-				<em>IEEE Transactions on Wireless Communications</em>, vol. 22, no. 11, pp. 8378 - 8391, Nov. 2023. <font color="A52A2A">[2021JCR: 9.14%, IF=8.346]</font></li>
-		    <li>W. Khalid, Z. Kaleem, R. Ullah, T. Chien, <b>S. Noh</b>, and H. Yu,
-                <a href="https://ieeexplore.ieee.org/document/9982306">"Simultaneous transmitting and reflecting-reconfigurable intelligent surface in 6G: Design guidelines and future perspectives," </a> 
-				<em>IEEE Network</em>, vol. 37, no. 5, pp. 173 - 181, Sep. 2023. <font color="A52A2A">[2021JCR: 4.57%, IF=10.294]</font></li>
-		    <li>K. Seo, J. Lee, and  <b>S. Noh</b>,
-                <a href="https://www.sciencedirect.com/science/article/pii/S240595952200114X">"Deep learning-based direction finding in the presence of direction-dependent mutual coupling," </a> 
-				<em>ICT Express</em>, vol. 9, no. 4, pp. 670 - 676, Aug. 2023. [2021JCR: 29.57%, IF=4.754]</li>
-		    <li><b>S. Noh</b>, J. Lee, G. Lee, K. Seo, Y. Sung, and H. Yu,
-                <a href="https://ieeexplore.ieee.org/document/9757755">"Channel estimation techniques for RIS-assisted communication: Millimeter-wave and sub-THz systems,"</a> 
-				<em>IEEE Vehicular Technology Magazine</em>, vol. 17, no. 2, pp. 64 - 73, Jun. 2022. <font color="A52A2A">[2020JCR: 3.85%, IF=10.384]</font> 
-				(Newswire: <a href="https://www.prnewswire.com/news-releases/incheon-national-university-is-taking-cellular-networks-to-5g-and-beyond-with-ris-assisted-sub-thz-technology-301632008.html" target="_brank">Link</a>)</li>
-		    <li>J. Song, J. Lee, <b>S. Noh</b>, and J. Choi,
-                <a href="https://ieeexplore.ieee.org/document/9755067" target="_brank">"Millimeter wave reflection pattern codebook design for RIS-assisted V2V communications," </a> 
-				<em>IEEE Transactions on Vehicular Technology</em>, vol. 71, no. 6, pp. 6819 - 6824, Jun. 2022. <font color="A52A2A">[2020JCR: 11.54%, IF=5.978]</font></li>
-		    <li><b>S. Noh</b>, J. Lee, H. Yu, and J. Song,
-                <a href="https://ieeexplore.ieee.org/document/9448490" target="_brank">"Design of channel estimation for hybrid beamforming millimeter wave systems in the presence of beam squint," </a> 
-				<em>IEEE Systems Journal</em>, vol. 16, no. 2, pp. 2834 - 2843, Jun. 2022. [2020JCR: 22.89%, IF=3.931]</li>
-		    <li>S. Oh, M. Yu, S. Cho, <b>S. Noh</b>, and H. Chun,
-                <a href="https://www.mdpi.com/1424-8220/22/11/4145">"Bi-LSTM augmented deep neural network for multi-Gbps VCSEL based visible light communication link," </a> 
-				<em>Sensors</em>, vol. 22, no. 11, May 2022. [2020JCR: 29.31%, IF=3.847]</li>
-		    <li><b>S. Noh</b>, J. Song, J. Lee, and H. Yu,
-                <a href="https://ieeexplore.ieee.org/document/9777679" target="_brank">"High-resolution and low-complexity direction of arrival estimation for hybrid array of subarrays," </a> 
-				<em>IEEE Access</em>, vol. 10, pp. 54922 - 54935, May 2022. [2020JCR: 34.25%, IF=3.367]</li>
-		    <li>J. Park, J. Cho, <b>S. Noh</b>, and H. Yu,
-                <a href="https://ieeexplore.ieee.org/document/9774327" target="_brank">"Optimal pilot and data power allocation for joint communication-radar air-to-ground networks," </a> 
-                <em>IEEE Access</em>, vol. 10, pp. 52336 - 52342, May 2022. [2020JCR: 34.25%, IF=3.476]</li>
-		    <li><b>S. Noh</b>, H. Yu, and Y. Sung,
-                <a href="https://ieeexplore.ieee.org/document/9543577" target="_brank">"Training signal design for sparse channel estimation in intelligent reflecting surface-assisted millimeter-wave communication," </a> 
-				<em>IEEE Transactions on Wireless Communications</em>, vol. 21, no. 4, pp. 2399 - 2413, Apr. 2022. <font color="A52A2A">[2020JCR: 7.88%, IF=7.016]</font></li>
-		    <li>W. Khalid, H. Yu, D. Thuan Do, Z. Kaleem, and <b>S. Noh</b>,
-                        <a href="https://ieeexplore.ieee.org/document/9478912" target="_brank">"RIS-aided physical layer security with full-duplex jamming in underlay D2D networks," </a> 
-			<em>IEEE Access</em>, vol. 9, pp. 99667 - 99679, Jul. 2021. [2020JCR: 34.25%, IF=3.367]</li>
-		    <li>J. Lee, M. Yoon, and <b>S. Noh</b>,
-                <a href="https://www.mdpi.com/1424-8220/21/5/1905" target="_brank">"Advanced network sampling with heterogeneous multiple chains," </a> 
-				<em>Sensors</em>, vol. 21, no. 5, Mar. 2021. [2020JCR: 21.09%, IF=3.576]</li>
-	    	<li><b>S. Noh</b> and H. Chun,
-                <a href="http://www.jkiees.org/archive/view_article?pid=jkiees-31-8-701" target="_brank">"Beamforming algorithms," </a> 
-				<em>J. Korean Inst. Electromagn. Eng. Sci.</em>, vol. 31, no. 8, pp. 701 - 712, Aug. 2020.</li>
-		    <li><b>S. Noh</b>, J. Song, and Y. Sung,
-                <a href="https://ieeexplore.ieee.org/abstract/document/9134786" target="_brank">"Fast beam search and refinement for millimeter-wave massive MIMO based on two-level phased arrays," </a> 
-				<em>IEEE Transactions on Wireless Communications</em>, vol. 19, no. 10, pp. 6737 - 6751, Jul. 2020. <font color="A52A2A">[2019JCR: 7.33%, IF=6.779]</font></li>
-		    <li> W. Khalid, H. Yu, and <b>S. Noh</b>,
-                <a href="https://www.mdpi.com/1424-8220/20/10/2998" target="_blank">"Residual energy analysis in cognitive radios with energy harvesting UAV under reliability and secrecy constraints," </a> 
-				<em>Sensors</em>, vol. 20, no. 10, May 2020. [2019JCR: 22.66%, IF=3.275]</li>
-    	    <li> J. Song, B. Lee, <b>S. Noh</b>, and J. Lee,
-                <a href="https://ieeexplore.ieee.org/abstract/document/9103283" target="_brank">"Adaptive multiuser transmission using millimeter wave beam alignment with user selection," </a> 
-				<em>IEEE Transactions on Vehicular Technology</em>, vol. 69, no. 8, pp. 9140 - 9145, May 2020. <font color="A52A2A">[2019JCR: 13.89%, IF=5.379]</font></li>
-		    <li>B. Kim, H. Yu, and <b>S. Noh</b>,
-                <a href="https://www.mdpi.com/1424-8220/20/2/355" target="_blank">"Cognitive interference cancellation with digital channelizer for satellite communication," </a> 
-				<em>Sensors</em>, vol. 20, no. 2, Jan. 2020. [2019JCR: 22.66%, IF=3.275]</li>
-		    <li>J. Song, B. Lee, <b>S. Noh</b>, and J. Lee,
-                <a href="https://ieeexplore.ieee.org/document/8761854/" target="_blank">"Limited feedback designs for machine-type communications exploiting user cooperation," </a> 
-				<em>IEEE Access</em>, vol. 7, pp.  95154 - 95169, Sep. 2019. [2018JCR: 14.52%, IF=4.098]</li>
-            <li><b>S. Noh</b>, M. D. Zoltowski, and D. J. Love,
-                <a href="http://ieeexplore.ieee.org/document/7947209/" target="_blank">"Multi-resolution codebook and adaptive beamforming sequence design in millimeter wave beam alignment," </a> 
-				<em>IEEE Transactions on Wireless Communications</em>, vol. 16, no. 9, pp. 5689 - 5701, Sep. 2017. <font color="A52A2A">[2016JCR: 7.09%, IF=4.951]</font></li>
-		    <li>I. Y. Chun, <b>S. Noh</b>, D. J. Love, T. M. Talavage, S. Beckley, and S. J. Kisner,
-		       <a href="http://ieeexplore.ieee.org/document/7569091/">"Mean square error (MSE)-based excitation pattern design for parallel transmit and receive SENSE MRI image reconstruction," </a> 
-				<em>IEEE Transactions on Computational Imaging</em>, vol. 2, no. 4, pp. 424 - 439, Dec. 2016.</li>
-            <li><b>S. Noh</b>, M. D. Zoltowski, and D. J. Love,
-                <a href="http://ieeexplore.ieee.org/document/7321002/" target="_blank">"Training sequence design for feedback assisted hybrid beamforming in massive MIMO systems,"</a>
-				<em>IEEE Transactions on Communications</em>, vol. 61, no. 1, pp. 187 - 200, Jan. 2016. <font color="A52A2A">[2015JCR: 6.71%, IF=2.925]</font></li>
-            <li><b>S. Noh</b>, M. D. Zoltowski, Y. Sung, and D. J. Love,
-                <a href="http://ieeexplore.ieee.org/document/6823657/" target="_blank">"Pilot beam pattern design for channel estimation in massive MIMO systems,"</a>
-                <em>IEEE Journal of Selected Topics in Signal Processing</em>, vol. 8, no. 5, pp. 787 - 801, Oct. 2014.
-                <a href="https://github.com/songnoh/Pilot-Beam-Design">code</a> <font color="A52A2A">[2013JCR: 7.46%, IF=3.629]</font></li>
-        	<li><b>S. Noh</b>, Y. Sung, and M. D. Zoltowski,
-                <a href="http://ieeexplore.ieee.org/document/6891369/" target="_blank">"A new precoder design for blind channel estimation in MIMO-OFDM systems,"</a>
-                <em>IEEE Transactions on Wireless Communications</em>, vol. 13, no. 12, pp. 7011 - 7024, Sep. 2014. <font color="A52A2A">[2013JCR: 9.62%, IF=2.762]</font></li>
-                </ol>
-
-            <h4>Conference papers</h4>
-                <ol reversed>
-			<li>J. Jung, J. Kwon, J. Kim, S. Park, E. Cha, and <b>S. Noh</b>, "Rescaled-and-centered rainbow beamforming for one-shot LEO satellite acquisition on off-plane passes under Earth rotation," </a> 
-				submitted to <em>Proc. IEEE International Conference on Communications (ICC)</em>, Oct. 2026.</li>	
-		    <li><b>S. Noh</b>, H. Yu, and Y. Sung,
-                <a href="https://ieeexplore.ieee.org/document/9473783">"Training signal design for sparse channel estimation in millimeter-wave communication with intelligent reflecting surfaces,"</a> 
-                in <em>Proc. IEEE International Conference on Communications Workshops (ICC Workshops)</em>, Montreal, Canada, Jun. 2021.</li>
-		    <li>K. Seo and <b>S. Noh</b>,
-                <a href="http://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE10547880">"A study on the use of deep learning technique for nonlinear system identification,"</a> 
-                in <em>Proc. The Korean Institute of Communications and Information Sciences (KICS)</em>, Yongpyong, Korea, Feb. 2021.</li>
-	 	    <li>K. Seo and <b>S. Noh</b>,
-                <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE10501328">"Analysis of DNN-based data detection with phase noise for Teraherz OFDM systems,"</a> 
-                in <em>Proc. The Korean Institute of Communications and Information Sciences (KICS)</em>, Seoul, Korea, Nov. 2020.</li>
-		    <li>H. Park, E. Choi, Y. Song, <b>S. Noh</b>, and K. Seo,
-                <a href="https://ieeexplore.ieee.org/document/9289411" target="_blank">"DNN-based phase noise compensation for sub-THz communications,"</a> 
-                in <em>Proc. International Conference on ICT Convergence (ICTC)</em>, Jeju Island, Korea, Oct. 2020.</li>
-		    <li>K. Seo and <b>S. Noh</b>,
-                <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE10499052" target="_blank">"Evaluation of DNN-based channel estimation techniques in millimeter wave systems,"</a> 
-                in <em>Proc. The Korean Institute of Communications and Information Sciences (KICS)</em>, Yongpyong, Korea, Aug. 2020. <font color="ff0000">- Student paper award -</font></li>
-		    <li>K. Seo and <b>S. Noh</b>,
-                <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE09346579" target="_blank">"Performance analysis of beam search techniques in millimeter wave systems,"</a> 
-                in <em>Proc. The Korean Institute of Communications and Information Sciences (KICS)</em>, Yongpyong, Korea, Feb. 2020.</li>
-		    <li><b>S. Noh</b>, K. Seo, M. Kim, and J. Im,
-                <a href="https://www.dbpia.co.kr/Journal/articleDetail?nodeId=NODE09277842" target="_blank">"Beam misalignment-aware beamforming system design,"</a> 
-                in <em>Proc. The Korean Institute of Communications and Information Sciences (KICS)</em>, Seoul, Korea, Nov. 2019.</li>	
-		    <li><b>S. Noh</b>, J. Im, M. Kim, and K. Seo,
-                <a href="http://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE09234860" target="_blank">"Beamformed signal classification based on multiple hypothesis testing,"</a> 
-                in <em>Proc. The Korean Institute of Communications and Information Sciences (KICS)</em>, Jeju, Korea, Jun. 2019.</li>
-		    <li><b>S. Noh</b>, D. Ying, Q. Li, H. Ghozlan, A. Papathanassiou, and G. Wu,
-                <a href="https://ieeexplore.ieee.org/document/8423043" target="_blank">"System evaluation for millimeter-wave radio access network,"</a> 
-                in <em>Proc. IEEE International Conference on Communications (ICC)</em>, Kansas City, MO, May 2018.</li>
-	        <li><b>S. Noh</b>, M. D. Zoltowski, and D. J. Love,
-                <a href="http://ieeexplore.ieee.org/document/7417848/" target="_blank">"Multi-resolution codebook based beamforming sequence design in millimeter-wave systems,"</a>
-                in <em>Proc. IEEE Global Communications Conference (Globecom)</em>, San Diego, CA, Dec. 2015.</li>
-            <li><b>S. Noh</b>, M. D. Zoltowski, and D. J. Love,
-                <a href="http://ieeexplore.ieee.org/document/7037042/" target="_blank">"Downlink training codebook design and hybrid precoding in FDD massive MIMO systems,"</a>
-                in <em>Proc. IEEE Global Communications Conference (Globecom)</em>, Austin, TX, Dec. 2014. <font color="ff0000">- Best paper award - </font> </li>
-            <li><b>S. Noh</b>, M. D. Zoltowski, Y. Sung, and D. J. Love,
-                <a href="http://ieeexplore.ieee.org/document/6854856/" target="_blank">"Training signal design for channel estimation in massive MIMO systems,"</a>
-                in <em>Proc. IEEE International Conference on Acoustics, Speech, and Signal Processing (ICASSP)</em>, Florence, Italy, May 2014.</li>
-            <li><b>S. Noh</b> and M. D. Zoltowski,
-                <a href="http://ieeexplore.ieee.org/document/6831582/" target="_blank">"A new precoder design for precoding-based blind channel estimation for MIMO-OFDM systems,"</a>
-                in <em>Proc. IEEE Global Communications Conference (Globecom)</em>, Atlanta, GA, Dec. 2013.</li>
-            <li><b>S. Noh</b>, M. D. Zoltowski, Y. Sung, and D. J. Love,
-                <a href="http://ieeexplore.ieee.org/document/6810671/" target="_blank">"Optimal pilot beam pattern design for massive MIMO systems,"</a>
-                in <em>Proc. Asilomar Conference on Signals, Systems, and Computers</em>, Pacific Grove , CA, Nov. 2013.</li>
-            <li><b>S. Noh</b> and M. D. Zoltowski,
-                <a href="http://ieeexplore.ieee.org/document/6810496/" target="_blank">"Blind separation for precoding-based blind channel estimation for MIMO-OFDM systems,"</a>
-                in <em>Proc. Asilomar Conference on Signals, Systems, and Computers</em>, Pacific Grove, CA, Nov. 2013.</li>
-                </ol>
-            </div>
-        </div>
-        
-	<!-- international patents -->
-        <div class="row">
-            <div class="col-lg-12 text-left">
-                <h3 id="international patents">International Patents</h3>
-                <ol reversed>
-		    <li>Method and apparatus for estimating channel in communication system, PR20210716US, Dec. 2022.</li>
-		    <li>Signaling for resource allocation and scheduling in 5G-NR integrated access and backhaul, US10992358, Apr. 2021.</li>
-		    <li>Next generation node-B (GNB) for integrated access and backhaul (IAB) relay in new radio (NR) networks, US10785699, Sep. 2020.</li>
-		    <li>Mobile communication system, mobile device, user equipment, network node, NodeB, circuits, apparatuses, methods, machine readable media and computer programs for mobile devices, user equipment, network nodes, and NodeBs, US20200213052A1, Jul. 2020.</li>
-		    <li>Pre-grant packet header processing, WO2018119458A3, Aug. 2018.</li>
-		    <li>Timing based contention resolution during a random access procedure, WO2018084879A1, May 2018.</li>
-                    <li>Power based contention resolution during a random access procedure, WO2018084877A1, May 2018.</li>
-		    <li>Enodeb assisted network UE scheduling in 5G NR-things sidelink, WO2018084880A1, May 2018.</li>
-                    <li>Data transfer and reception procedures in 5G NR-things sidelink communications, WO2018080565A1, May 2018.</li>
-		    <li>Subframe structure and communication procedure for 5G NR-things vehicle to vehicle, WO2018080566A1, May 2018.</li>
-                    <li>Network-assisted transmission mode for vehicle-to-vehicle (v2v) communication, WO2018080568A1, May 2018.</li>
-                    <li>Buffer status reporting in 5G NR-things sidelink communications, WO2018080561A1, May 2018.</li>
-		    <li>Retransmission procedures for fifth generation (5G) new radio (NR) things sidelink (tSL) communication, WO2018071050A1, Apr. 2018.</li>
-		    <li>Procedures and signaling for scheduling and resource assignment in 5G NR-things sidelink communication system, WO2018071051A1, Apr. 2018.</li>
-		    <li>Measurement reporting with number of available beams, WO2018063436A1, Apr. 2018.</li>
-                    <li>Signal degradation detection and recovery, WO2018031065A1, Feb. 2018.</li>
-                    <li>Method of heterogeneous BRS transmission in NR, WO2018031583A1, Feb. 2018.</li>
-                    <li>Higher layer design for user plane packet processing in fifth generation (5G) new radio (NR) things sidelink (tSL) communication, WO2017192164A1, Nov. 2017.</li>
-                </ol>
-            </div>
-        </div>
-
-        <!-- awards and honors -->
-        <div class="row">
-            <div class="col-lg-12 text-left">
-                <h3 id="awards and honors">Awards and Honors</h3>
-                <ol reversed>
-		    <li>Academic Research Award, Incheon National University, 2020/2021/2022/2023.</li>
-		    <li>Next Generation and Standards (NGS) Division Recognition Award, Q3 2017.</li>
-		    <li>Wireless Communication Research (WCR) Division Recognition Award, Q1 2017.</li>
-                    <li>IEEE Transactions on Communications Exemplary Reviewer, 2015.</li>
-                    <li>Silver Prize in the 21st Samsung HumanTech Paper Contest, 2015.</li>
-                    <li>IEEE Global Communications Conference (Globecom) Best Paper Award, 2014.</li>
-                     <!-- COMMENT <li>Soongsil University Talented Scholar Fellowship, 2012 - 2013.</li> -->
-                </ol>
-            </div>
-        </div>
-        
-        <!-- external activity -->
-        <div class="row">
-            <div class="col-lg-12 text-left">
-                <h3 id="external activity">External Activity</h3>
-		
-		<h5>Technical Committee Activities</h5>
-		<ul>
-                     <li>Member, Wireless World Research Forum, Steering Board, Oct. 2017 - Jul. 2018</li>
-                </ul>
-
-                <h5>Reviewer for Journal and Conference Papers</h5>
-                <ul>
-                     <li>IEEE Transactions on Communications</li>
-                     <li>IEEE Transactions on Wireless Communications</li>
-                     <li>IEEE Transactions on Vehicular Technology</li>
-                     <li>IEEE Communications Letters</li>
-                     <li>IEEE Wireless Communications Letters</li>
-                     <li>IEEE Signal Processing Letters</li>
-                     <li>IEEE Globecom / IEEE ICC / IEEE WCNC </li>
-                </ul>
-
-                
-	        <h5>Invited Talks</h5>
-                <ol reversed>
-		    <li><a href="https://www.youtube.com/watch?v=dYHh2YhrutI&list=PLj_1TSBXq58E8xFbSgIPQQ3zbliUUIFwE&index=6" target="_blank">"Signal processing for sub-terahertz communications: Phase noise compensation and reconfigurable intelligent surface,"</a> at Emerging Researchers Special Session (KICS), Feb 2023.</li>
-		    <li>"Beamforming tutorial: Algorithms," at Workshop on Microwave and mmWave Technology (KIEES), Jul. 2020.</li>
-		    <li>"Array signal processing for enhanced beam management," at Future & Emerging Technologies by Young Scientists (KICS), Jun. 2019.</li>
-            <li>"Channel estimation initiatives through training signal design in large-scale MIMO," Soongsil University, Sep. 2014, and KAIST, Aug. 2014.</li>
-                </ol>
-            </div>
-        </div>
-
-
-
-
-	<!-- dummy margin -->
-        <div class="row"> <div class="col-lg-12"> <p> </p> </div> </div>
-        <div class="row"> <div class="col-lg-12"> <p> </p> </div> </div>
-        <div class="row"> <div class="col-lg-12"> <p> </p> </div> </div>
-        <div class="row"> <div class="col-lg-12"> <p> </p> </div> </div>
+<!-- ===== Navigation ===== -->
+<nav>
+  <div class="wrap">
+    <!--<a class="brand" href="#top">Intelligent Signal &amp; Information Systems Research Lab</a> -->
+    <button id="navtoggle" aria-label="Toggle menu">☰</button>
+    <div class="navlinks" id="navlinks">
+      <a href="#research">Research</a>
+      <!-- <a href="#joinus">Notice</a> -->
+      <a href="#people">People</a>
+      <a href="#publications">Publications</a>
+      <a href="#projects">Projects</a>
+      <!--<a href="#contact">Contact</a> -->
+      <!--<a href="files/resume.pdf">Resume</a> -->
     </div>
-    <!-- /.container -->
+  </div>
+</nav>
 
-    <!-- jQuery Version 1.11.0 -->
-    <script src="js/jquery-1.11.0.js"></script>
+<!-- ===== Hero ===== -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1>Intelligent Signal &amp; Information Systems Research Lab</h1>
+    <p class="sub">인천대학교 지능형 신호 및 정보 시스템 연구실</p> <!-- · Department of Information and Telecommunication Engineering, Incheon National University-->
+    <p class="tag">We design the <b>intelligent wireless systems of 6G</b>.</p>
+    <div class="hero-cards" id="research">
+      <div class="hcard">
+        <div class="emoji">📡</div>
+        <h3>Multimodal Sensing &amp; Communication</h3>
+        <p>Networks that perceive the world while connecting it — radio, radar, and sensing fused into one system that sees, understands, and communicates.</p>
+        <!-- <img src="files/topic_multimodal_n2.png" alt="Multimodal sensing and communication: AI fusing radar, LiDAR, camera, IMU, and RF/THz transceivers"> -->
+      </div>
+      <div class="hcard">
+        <div class="emoji">🛰️</div>
+        <h3>Connectivity Beyond Boundaries</h3>
+        <p>Seamless links everywhere on the planet — cities, oceans, skies, and space — woven together by satellites, aerial platforms, and ground networks acting as one.</p>
+      <!-- <img src="files/topic_satellite.png" alt="LEO satellite acquisition: receiver beamforming geometry across orbit planes">-->
+      </div>
+      <div class="hcard">
+        <div class="emoji">🧠</div>
+        <h3>AI-Native Wireless Intelligence</h3>
+        <p>Communication systems that learn — networks that sense their environment, adapt on their own, and keep getting smarter with every signal they carry.</p>
+        <!-- <img src="files/topic_learning.png" alt="Deep learning architecture for wireless signal processing"> -->
+      </div>
+    </div>
+  </div>
+</header>
 
-    <!-- Bootstrap Core JavaScript -->
-    <script src="js/bootstrap.min.js"></script>
+<!-- ===== Join us ===== -->
+<section class="alt" id="joinus">
+  <div class="wrap">
+    <p class="kicker">Notice</p>
+    <h4 class="pubsub">Graduate and Intern Program Opportunities</h4>
+    <p class="lede wide">Join our team and make a real impact in next-generation wireless research.
+    To apply, please email <a href="mailto:songnoh@inu.ac.kr">songnoh@inu.ac.kr</a>
+    with your career goals and reasons for your interest.</p>
 
-</body>
+    <ul class="offer-list">
+      <li><b>Financial Support</b> Coverage of living costs and a full tuition waiver.</li>
+      <li><b>Timely Research Topics</b> Multimodal sensing and AI for wireless, with a clear path to publication in top IEEE journals.</li>
+      <li><b>Conference Opportunities</b> Present at major domestic and international conferences (IEEE ICC, Globecom, KICS).</li>
+      <!--<li><b>Professional Development</b> Hands-on training from mathematical foundations to practical system design, with opportunities for joint research with colleagues overseas.</li> -->
+    </ul>
+  </div>
+</section>
 
-<!-- ga('create', 'UA-48297951-1', 'auto'); -->
+<!-- ===== People ===== -->
+<section id="people">
+  <div class="wrap">
+    <p class="kicker">People</p>
+    <h2 id="pi">Principal Investigator</h2>
+
+    <div class="pi-flex">
+      <img src="files/photo.jpg" alt="Professor Song Noh">
+      <div class="pi-info">
+        <h3>Song Noh, Ph.D</h3>
+        <p>Associate Professor</p>
+        <p><b>Academic Department Affiliation</b><br>
+        Department of Information and Telecommunication Engineering, <span style="white-space:nowrap">Incheon National University</span></p>
+        <p><b>email</b> songnoh at inu.ac.kr<br>
+        <b>office</b> College of Artificial Intelligence (Building 7) Room 221</p>
+        <p><a href="files/resume.pdf">Resume</a> · <a href="https://scholar.google.com/citations?user=9Hvz7ZUAAAAJ" target="_blank">Google Scholar</a> · <a href="https://www.linkedin.com/in/song-noh-3a006689/" target="_blank">LinkedIn</a> </p>
+      </div>
+      <div class="pi-side">
+        <div class="block">
+          <span class="icon">🎓</span>
+          <p>PhD in ECE, Purdue University, West Lafayette, IN, USA<br>
+          MS in EE, KAIST, Daejeon, South Korea<br>
+          BS in EE, Soongsil University, Seoul, South Korea</p>
+        </div>
+        <div class="block">
+          <span class="icon">💼</span>
+          <p>System Engineer, Next Generation and Standards (NGS) division, Intel, Hillsboro, OR, USA (2015–2018)</p>
+        </div>
+      </div>
+    </div>
+
+    <h2 style="margin-top:46px">Members</h2>
+    <!-- TODO: replace the placeholders with your actual members; duplicate blocks as needed -->
+    <div class="people-grid">
+      <div class="person"><img src="files/photo_jinhokwon25.JPG" alt="Jinho Kwon"><b>Jinho Kwon</b><div><b>Research Topics</b><br>Integrated Sensing and Communication, Data-Driven Decision Feedback</div></div>
+      <div class="person"><img src="files/photo_jihyukjung25.JPG" alt="Jihyuk Jung"><b>Jihyuk Jung</b><div><b>Research Topics</b><br>Reconfigurable Intelligent Surfaces, Integrated Sensing and Communication</div></div>
+    </div>
+    <div class="people-grid" style="margin-top:14px">
+      <div class="person"><b>Jaemin Kim</b><div>Undergrad student</div></div>
+      <div class="person"><b>Eunji Cha</b><div>Undergrad student</div></div>
+      <div class="person"><b>Sihyun Park</b><div>Undergrad student</div></div>
+    </div>
+
+    <h2 style="margin-top:46px">Alumni</h2>
+    <ul class="offer-list" style="margin-top:12px">
+      <li><b>Jeongwon Jeon</b> 2025, Nable</li>
+      <li><b>Eunjae Park</b> 2025, Korea Water Resources Corporation</li>
+      <li><b>Gaeun Choi</b> 2024</li>
+      <li><b>Kyungsik Seo</b> 2023, Rebellions</li>
+      <li><b>Junghwan Im</b> 2021, Korea Hydro &amp Nuclear Power</li>
+      <li><b>Mirae Kim</b> 2021</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== Publications ===== -->
+<section class="alt" id="publications">
+  <div class="wrap">
+    <p class="kicker">Recent Journal Papers</p>
+    <!-- <h2>Recent Journal Papers</h2>-->
+    <!--<p class="pub-note">A selection since 2024.</p> -->
+
+    <!-- PUBS:AUTO-START (generated by sync_pubs.py - do not edit by hand) -->
+    <h4 class="pubsub">Submitted</h4>
+    <ol reversed class="pubs">
+      <li>J. Kwon, J. Jung, and <b>S. Noh</b>, "Joint transmit and receive hybrid beamforming design for CRB minimization in multi-user multi-target ISAC," submitted to <em>IEEE Transactions on Wireless Communications</em>, Nov. 2026.</li>
+      <li>J. Jung, J. Kwon, Q. Li, and <b>S. Noh</b>, "Rainbow beamforming under array-orbit misalignment: One-shot multi-satellite acquisition in LEO non-terrestrial networks," submitted to <em>IEEE Transactions on Wireless Communications</em> (Major Revision), Aug. 2026.</li>
+    </ol>
+
+    <h4 class="pubsub">Published / Accepted <span class="pub-note" style="font-weight:400">(since 2024)</span></h4>
+    <ol reversed class="pubs">
+      <li>J. Jeon, J. Kwon, J. Jung, J. Lee, and <b>S. Noh</b>, <a href="https://ieeexplore.ieee.org/document/11657521">"Joint phase noise estimation and data decoding with expectation-maximization-based fixed-point network,"</a> <em>IEEE Transactions on Vehicular Technology</em>, vol. 75, no. 11, pp. 29027 - 29032, Nov. 2026. <span class="jcr">[2024JCR: 11.0%, IF=7.1]</span></li>
+      <li>S. Jung, P. Kim, <b>S. Noh</b>, and J. Lee, <a href="https://www.sciencedirect.com/science/article/pii/S2405959526000329?via%3Dihub">"Connectivity and stability analysis for UAVs in urban networks,"</a> <em>ICT Express</em>, vol. 12, no. 3, Jun. 2026.</li>
+      <li>J. Jeon, J. Kwon, J. Jung, J. Song, and <b>S. Noh</b>, <a href="https://ieeexplore.ieee.org/document/11096538">"Deep alternating direction networks for UAV-RIS-assisted channel estimation,"</a> <em>IEEE Wireless Communications Letters</em>, vol. 14, no. 11, pp. 3410 - 3414, Nov. 2025.</li>
+      <li>K. Seo, J. Jeon, G. Lee, J. Lee, and <b>S. Noh</b>, <a href="https://ieeexplore.ieee.org/document/10924148">"Deep sequential feature learning for phase noise compensation in sub-THz systems,"</a> <em>IEEE Transactions on Communications</em>, vol. 73, no. 9, pp. 7568 - 7583, Sep. 2025. <span class="jcr">[2023JCR: 8.9%, IF=7.2]</span></li>
+      <li>J. Lee, <b>S. Noh</b>, S. Jeong, and N. Lee, <a href="https://ieeexplore.ieee.org/document/10815942">"Coverage analysis of LEO satellite downlink networks: Orbit geometry dependent approach,"</a> <em>IEEE Access</em>, vol. 12, pp. 196939 - 196953, Dec. 2024.</li>
+      <li>J. Bae, K. Waqas, A. Lee, H. Lee, <b>S. Noh</b>, and H. Yu, <a href="https://www.sciencedirect.com/science/article/pii/S2352864824000245?via%3Dihub">"Overview of RIS-enabled secure transmission in 6G wireless networks,"</a> <em>Digital Communications and Networks</em>, vol. 10, no. 6, pp. 1553 - 1565, Dec. 2024. <span class="jcr">[2022JCR: 11.9%, IF=7.5]</span></li>
+      <li>D. Kim, S. Lee, J. Seo, <b>S. Noh</b>, and J. Lee, <a href="https://www.mdpi.com/1424-8220/24/11/3335">"Compatibility review for object detection enhancement through super-resolution,"</a> <em>Sensors</em>, vol. 24, no. 11, May 2024.</li>
+      <li>K. Seo, J. Jeon, G. Choi, H. Chun, and <b>S. Noh</b>, <a href="https://ieeexplore.ieee.org/document/10302413">"Aerial RIS-assisted direction finding under Doppler effect based on atomic norm minimization,"</a> <em>IEEE Transactions on Vehicular Technology</em>, vol. 73, no. 3, pp. 4482 - 4486, Mar. 2024. <span class="jcr">[2022JCR: 14.0%, IF=6.8]</span></li>
+      <li>J. Song, J. Lee, and <b>S. Noh</b>, <a href="https://ieeexplore.ieee.org/document/10268053">"Position-based adaptive beamforming and roadside unit sectorization for V2I communications,"</a> <em>IEEE Transactions on Vehicular Technology</em>, vol. 73, no. 2, pp. 2960 - 2965, Feb. 2024. <span class="jcr">[2022JCR: 14.0%, IF=6.8]</span></li>
+    </ol>
+    <!-- PUBS:AUTO-END -->
+
+    <p style="margin-top:18px;font-size:16px"><a href="publications.html">All publications</a></p>
+  </div>
+</section>
+
+<!-- ===== Projects ===== -->
+<section id="projects">
+  <div class="wrap">
+    <p class="kicker">Ongoing Research Projects</p>
+    <!-- <h2>Ongoing Research Projects</h2> -->
+    <!-- format: title — funding agency, role, period -->
+    <ul class="offer-list" style="margin-top:14px">
+      <li><b>An Integrated Framework for Multimodal Sensing-Based Observer–Target Localization and Active Sensing Control</b> — NRF, PI, 2026–2029</li>
+      <li><b>Research on Integrated Sensing and Communication (ISAC) in the Ultra-High Frequency Band (200 GHz)</b> — ETRI, PI, 2026–2028</li>
+      <li><b>EQM-Level Satellite Communication System Design with Real-Time SatCom Routing Optimization</b> — IITP, Sub-project PI, 2023–2030</li>
+      <li><b>International Collaborative Research on Artificial Intelligence-Based Communication Systems</b> — INU, PI, 2026–2028</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== Awards & activities (hidden: delete this comment wrapper to show the section again) =====
+<section id="awards">
+  <div class="wrap">
+    <p class="kicker">Awards</p>
+    <h2>Honors and Activities</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Awards and honors</h3>
+        <ul style="padding-left:18px;margin:0;font-size:14.8px">
+          <li>Academic Research Award, Incheon National University, 2020–2023</li>
+          <li>Intel NGS Division Recognition Award, Q3 2017</li>
+          <li>Intel WCR Division Recognition Award, Q1 2017</li>
+          <li>IEEE Trans. on Communications Exemplary Reviewer, 2015</li>
+          <li>Silver Prize, 21st Samsung HumanTech Paper Contest, 2015</li>
+          <li>IEEE Globecom Best Paper Award, 2014</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Service &amp; reviewing</h3>
+        <ul style="padding-left:18px;margin:0;font-size:14.8px">
+          <li>Member, Wireless World Research Forum Steering Board, 2017–2018</li>
+          <li>Reviewer: IEEE Trans. Commun. / Trans. Wireless Commun. / Trans. Veh. Technol. / Commun. Lett. / Wireless Commun. Lett. / Signal Process. Lett.</li>
+          <li>Reviewer: IEEE Globecom / ICC / WCNC</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Invited talks</h3>
+        <ul style="padding-left:18px;margin:0;font-size:14.8px">
+          <li><a href="https://www.youtube.com/watch?v=dYHh2YhrutI&list=PLj_1TSBXq58E8xFbSgIPQQ3zbliUUIFwE&index=6" target="_blank">Signal processing for sub-THz communications</a>, KICS Emerging Researchers Session, 2023</li>
+          <li>Beamforming tutorial: Algorithms, KIEES mmWave Workshop, 2020</li>
+          <li>Array signal processing for enhanced beam management, KICS, 2019</li>
+          <li>Channel estimation via training signal design in large-scale MIMO, Soongsil Univ. &amp; KAIST, 2014</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+===== end of hidden Awards section ===== -->
+
+<!-- ===== Contact / footer ===== -->
+<footer id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <div class="contact-cols">
+      <div class="col">
+        <b style="color:#fff">Prof. Song Noh</b><br>
+        Department of Information and Telecommunication Engineering<br>
+        Incheon National University<br>
+        119 Academy-ro, Yeonsu-gu, Incheon 22012, Korea
+        <!-- TODO: verify the address line above -->
+      </div>
+      <div class="col">
+        Email: <a href="mailto:songnoh@inu.ac.kr">songnoh@inu.ac.kr</a><br> 
+        Office: Building 7 / Room 221<br>
+        <a href="https://scholar.google.com/citations?user=9Hvz7ZUAAAAJ" target="_blank">Google Scholar</a> ·
+        <a href="files/resume.pdf">Resume (PDF)</a> ·
+        <a href="https://github.com/songnoh" target="_blank">GitHub</a>
+      </div>
+    </div>
+    <p class="foot-note">© Song Noh · Incheon National University · <a href="https://songnoh.com">songnoh.com</a></p>
+  </div>
+</footer>
+
 <script>
-  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-
-  ga('create', 'G-VH6Z3NCB5D', 'auto');
-  ga('send', 'pageview');
-
+  // mobile nav toggle + transparent-over-hero nav that turns solid on scroll
+  var nav = document.querySelector('nav');
+  function updateNav(){
+    nav.classList.toggle('nav-solid',
+      window.scrollY > 40 || document.getElementById('navlinks').classList.contains('open'));
+  }
+  document.getElementById('navtoggle').addEventListener('click', function(){
+    document.getElementById('navlinks').classList.toggle('open');
+    updateNav();
+  });
+  window.addEventListener('scroll', updateNav, {passive:true});
+  updateNav();
 </script>
 
+<!-- Google Analytics 4 (gtag.js) — replaces the retired analytics.js snippet -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VH6Z3NCB5D"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VH6Z3NCB5D');
+</script>
+
+</body>
 </html>

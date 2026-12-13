@@ -1,0 +1,10 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='900' viewBox='0 0 900 900'>
+<g fill='none' stroke='#ffffff' stroke-opacity='0.06' stroke-width='1.5'>
+<circle cx='450' cy='450' r='130'/><circle cx='450' cy='450' r='240'/><circle cx='450' cy='450' r='350'/><circle cx='450' cy='450' r='460'/><circle cx='450' cy='450' r='570'/>
+</g>
+<g stroke='#ffffff' stroke-opacity='0.05' stroke-width='1'>
+<path d='M450 450L640 300M450 450L260 330M450 450L560 640M450 450L300 610M640 300L560 640'/>
+</g>
+<g fill='#ffffff' fill-opacity='0.14'>
+<circle cx='450' cy='450' r='3.5'/><circle cx='640' cy='300' r='2.5'/><circle cx='260' cy='330' r='2.5'/><circle cx='560' cy='640' r='2.5'/><circle cx='300' cy='610' r='2'/>
+</g></svg>
