@@ -46,9 +46,10 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;min-heig
 
 /* ---------- hero: lab intro + research areas in one screen ---------- */
 header.hero{
-  /* 100vh fills the whole first screen; lowered so the Notice section peeks in below the hero.
-     The nav is fixed and transparent, so the hero starts at the very top of the page. */
-  min-height:62vh;
+  /* Height in px (not vh) so the hero shrinks with browser zoom like the rest of the page;
+     ~62vh of a typical window at 100% zoom. The nav is fixed and transparent, so the hero
+     starts at the very top of the page. */
+  min-height:600px;
   display:flex;flex-direction:column;justify-content:center;
   color:#fff;padding:104px 0 40px;text-align:center;
   /* TODO: to use a real photo instead of the generated pattern, add files/hero.jpg

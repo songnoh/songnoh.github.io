@@ -44,10 +44,17 @@ p{margin:8px 0}
 b,strong{color:var(--navy-dark)}
 
 /* table */
+.table-scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}
 th,td{border:1px solid var(--line);padding:10px 12px;text-align:center;vertical-align:middle}
 th{background:var(--accent-soft);color:var(--navy);font-weight:700}
 td .note{display:block;font-size:13px;color:var(--ink-soft);margin-top:4px}
+/* phones: let long English words break so the table fits the screen like the Korean page */
+@media (max-width:560px){
+  table{font-size:13px}
+  th,td{padding:8px 6px;overflow-wrap:anywhere}
+  td .note{font-size:12px}
+}
 
 /* labels */
 .tag{display:inline-block;background:var(--accent-soft);color:var(--navy);font-size:13px;font-weight:700;border-radius:5px;padding:1px 9px;margin-right:6px;vertical-align:1px}
@@ -91,6 +98,7 @@ footer a{color:var(--accent)}
       </ul>
 
       <h2>2. Open Position</h2>
+      <div class="table-scroll">
       <table>
         <tr><th>Position</th><th>Openings</th><th>Research Area</th><th>Salary</th></tr>
         <tr>
@@ -101,6 +109,7 @@ footer a{color:var(--accent)}
             <span class="note">* Employer-paid social insurance contributions and severance pay provided separately</span></td>
         </tr>
       </table>
+      </div>
 
       <h2>3. Required &amp; Preferred Qualifications</h2>
       <p><span class="tag">Required</span> Ph.D. in a related field, obtained or to be conferred by the appointment date</p>
