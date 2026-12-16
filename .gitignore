@@ -1,0 +1,8 @@
+# private working folder (recruit references, drafts, worklog)
+work/
+
+# OS / editor junk
+.DS_Store
+
+# local logs
+*.log
