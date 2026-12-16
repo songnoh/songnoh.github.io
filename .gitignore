@@ -1,6 +1,9 @@
 # private working folder (recruit references, drafts, worklog)
 work/
 
+# local-only assets (not published)
+files/photo_w.jpg
+
 # OS / editor junk
 .DS_Store
 
